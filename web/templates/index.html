@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Besoin d'une excuse ?</h1>
-<p class="lead">Choisissez votre situation et le niveau de crédibilité souhaité.</p>
+<section class="hero">
+  <span class="eyebrow">Justificatifs 100 % officiels*</span>
+  <h1>Besoin d'une <span class="hl">excuse</span> ?</h1>
+  <p class="lead">Choisissez votre situation et le niveau de crédibilité souhaité. On s'occupe du reste, tampon compris.</p>
+</section>
 
 <form method="post" action="{{ url_for('generate') }}" class="card">
   <label for="situation">Situation</label>
@@ -16,11 +19,12 @@
     {% for key, label in levels.items() %}
     <label class="level">
       <input type="radio" name="level" value="{{ key }}" {% if loop.first %}checked{% endif %}>
-      {{ label }}
+      <span>{{ label }}</span>
     </label>
     {% endfor %}
   </div>
 
   <button type="submit">Générer mon excuse</button>
 </form>
+  <p class="muted">* Aucune valeur légale. Surtout pas devant un jury.</p>
 {% endblock %}
