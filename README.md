@@ -2,7 +2,7 @@
 
 Générateur d'excuses pour la vie étudiante, avec **certificat officiel** téléchargeable.
 
-- Dépôt de l'infrastructure : `<lien vers excusator-infra>`
+- Dépôt de l'infrastructure : <https://github.com/EloiCuvelier/excusator-infra>
 
 ## Fonctionnement
 
