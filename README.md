@@ -34,6 +34,15 @@ func/   worker Azure Functions (container excusator-func)
 .github/workflows/ci.yml   tests, build Docker, détection de secrets
 ```
 
+## Routes principales
+
+| Route | Rôle |
+|---|---|
+| `GET /` | Formulaire : choix de la situation et du niveau de crédibilité |
+| `POST /generate` | Génère et enregistre une excuse |
+| `GET /excuse/<id>` | Affiche l'excuse, le vote et le certificat |
+| `GET /health` | Sonde de santé (`{"status": "ok"}`) |
+
 ## Configuration (variables d'environnement)
 
 Aucune valeur n'est codée en dur (12-Factor). En production, elles sont fournies par Terraform et les secrets viennent du Key Vault.
