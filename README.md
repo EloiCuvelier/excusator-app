@@ -3,7 +3,7 @@
 Générateur d'excuses pour la vie étudiante, avec **certificat officiel** téléchargeable.
 
 - Dépôt de l'infrastructure : <https://github.com/EloiCuvelier/excusator-infra>
-
+- Application en ligne : <https://app-excusator-prod-mmxjk.azurewebsites.net>
 ## Fonctionnement
 
 1. L'utilisateur choisit une **situation** (retard, rendu oublié…) et un **niveau de crédibilité** (plausible, douteux, absurde).
