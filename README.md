@@ -2,7 +2,7 @@
 
 Générateur d'excuses pour la vie étudiante, avec **certificat officiel** téléchargeable.
 
-- Dépôt de l'infrastructure : `<lien vers excusator-infra>`
+- Dépôt de l'infrastructure : <https://github.com/EloiCuvelier/excusator-infra>
 
 ## Fonctionnement
 
@@ -33,6 +33,15 @@ func/   worker Azure Functions (container excusator-func)
   tests/           tests pytest
 .github/workflows/ci.yml   tests, build Docker, détection de secrets
 ```
+
+## Routes principales
+
+| Route | Rôle |
+|---|---|
+| `GET /` | Formulaire : choix de la situation et du niveau de crédibilité |
+| `POST /generate` | Génère et enregistre une excuse |
+| `GET /excuse/<id>` | Affiche l'excuse, le vote et le certificat |
+| `GET /health` | Sonde de santé (`{"status": "ok"}`) |
 
 ## Configuration (variables d'environnement)
 
@@ -77,7 +86,20 @@ az webapp restart      -g <resource_group> -n <web_app_name>
 az functionapp restart -g <resource_group> -n <function_app_name>
 ```
 
+## Intégration continue (GitHub Actions)
+
+Le workflow `.github/workflows/ci.yml` s'exécute à chaque Pull Request et à chaque push sur `main` :
+
+| Job | Rôle |
+|---|---|
+| `tests web` | `pytest` sur l'application Flask (26 tests) |
+| `tests worker` | `pytest` sur la Function de génération des certificats (2 tests) |
+| `docker build` | construit les images web et worker (après les deux jobs de tests) |
+| `Recherche de secrets` | Gitleaks sur tout l'historique Git |
+
+Le déploiement continu (CD) n'est pas mis en place : les images sont construites à la main avec `az acr build` (voir ci-dessus).
+
 ## Contribuer
 
-- `main` est protégée : Pull Request obligatoire et CI verte.
+- `main` est protégée par un ruleset : Pull Request obligatoire, les 4 jobs de la CI doivent être verts, pas de force push ni de suppression.
 - Une branche par tâche (`feat/…`, `fix/…`), commits au format Conventional Commits.
