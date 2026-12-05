@@ -9,10 +9,10 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="{{ url_for('index') }}">📜 Excusator</a>
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">✦</span>Excusator</a>
     <nav>
-      <a href="{{ url_for('index') }}">Générer</a>
-      <a href="{{ url_for('hall_of_fame') }}">Hall of Fame</a>
+      <a href="{{ url_for('index') }}"{% if request.endpoint == 'index' %} class="active" aria-current="page"{% endif %}>Générer</a>
+      <a href="{{ url_for('hall_of_fame') }}"{% if request.endpoint == 'hall_of_fame' %} class="active" aria-current="page"{% endif %}>Hall of Fame</a>
     </nav>
   </header>
   <main>

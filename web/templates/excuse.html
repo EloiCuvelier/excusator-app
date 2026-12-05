@@ -17,7 +17,7 @@
   <span class="score">Score : {{ score }}</span>
 </div>
 
-<section class="card">
+<section class="card card-lavender">
   <h2>Certificat officiel</h2>
   {% if excuse.certificate_status == "none" %}
     <p>Transformez votre excuse en justificatif « officiel », tampon compris.</p>
@@ -25,7 +25,7 @@
       <button type="submit">Obtenir mon certificat</button>
     </form>
   {% elif excuse.certificate_status == "pending" %}
-    <p>⏳ Génération en cours… la page se rafraîchit automatiquement.</p>
+    <p class="pending">Génération en cours… la page se rafraîchit automatiquement.</p>
   {% else %}
     <p><a href="{{ url_for('download_certificate', excuse_id=excuse.RowKey) }}">
       <img class="certificate" src="{{ url_for('download_certificate', excuse_id=excuse.RowKey) }}" alt="Certificat d'excuse">
@@ -34,5 +34,5 @@
   {% endif %}
 </section>
 
-<p><a href="{{ url_for('index') }}">← Générer une autre excuse</a></p>
+<p><a class="back" href="{{ url_for('index') }}">← Générer une autre excuse</a></p>
 {% endblock %}
