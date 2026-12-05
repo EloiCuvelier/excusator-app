@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block head %}
+{% if excuse.certificate_status == "pending" %}
+<meta http-equiv="refresh" content="3">
+{% endif %}
+{% endblock %}
+{% block content %}
+<p class="tags"><span>{{ situation }}</span><span>{{ level }}</span></p>
+
+<blockquote class="card excuse">{{ excuse.text }}</blockquote>
+
+<div class="row">
+  <form method="post" action="{{ url_for('vote', excuse_id=excuse.RowKey) }}">
+    <button name="direction" value="up" class="secondary">👍 {{ excuse.up }}</button>
+    <button name="direction" value="down" class="secondary">👎 {{ excuse.down }}</button>
+  </form>
+  <span class="score">Score : {{ score }}</span>
+</div>
+
+<section class="card">
+  <h2>Certificat officiel</h2>
+  {% if excuse.certificate_status == "none" %}
+    <p>Transformez votre excuse en justificatif « officiel », tampon compris.</p>
+    <form method="post" action="{{ url_for('request_certificate', excuse_id=excuse.RowKey) }}">
+      <button type="submit">Obtenir mon certificat</button>
+    </form>
+  {% elif excuse.certificate_status == "pending" %}
+    <p>⏳ Génération en cours… la page se rafraîchit automatiquement.</p>
+  {% else %}
+    <p><a href="{{ url_for('download_certificate', excuse_id=excuse.RowKey) }}">
+      <img class="certificate" src="{{ url_for('download_certificate', excuse_id=excuse.RowKey) }}" alt="Certificat d'excuse">
+    </a></p>
+    <p class="muted">Le certificat est supprimé automatiquement après 7 jours.</p>
+  {% endif %}
+</section>
+
+<p><a href="{{ url_for('index') }}">← Générer une autre excuse</a></p>
+{% endblock %}

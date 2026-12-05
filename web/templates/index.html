@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Besoin d'une excuse ?</h1>
+<p class="lead">Choisissez votre situation et le niveau de crédibilité souhaité.</p>
+
+<form method="post" action="{{ url_for('generate') }}" class="card">
+  <label for="situation">Situation</label>
+  <select id="situation" name="situation" required>
+    {% for key, label in situations.items() %}
+    <option value="{{ key }}">{{ label }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Niveau de crédibilité</label>
+  <div class="levels">
+    {% for key, label in levels.items() %}
+    <label class="level">
+      <input type="radio" name="level" value="{{ key }}" {% if loop.first %}checked{% endif %}>
+      {{ label }}
+    </label>
+    {% endfor %}
+  </div>
+
+  <button type="submit">Générer mon excuse</button>
+</form>
+{% endblock %}

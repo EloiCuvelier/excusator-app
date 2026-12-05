@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Hall of Fame — Excusator{% endblock %}
+{% block content %}
+<h1>🏆 Hall of Fame</h1>
+<p class="lead">Les excuses préférées de la communauté.</p>
+
+{% if excuses %}
+<ol class="ranking">
+  {% for e in excuses %}
+  <li class="card">
+    <a href="{{ url_for('show', excuse_id=e.RowKey) }}">{{ e.text }}</a>
+    <span class="score">{{ e.score }} pts</span>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p>Aucune excuse pour l'instant. <a href="{{ url_for('index') }}">Soyez le premier !</a></p>
+{% endif %}
+{% endblock %}

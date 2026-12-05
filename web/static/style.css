@@ -1,0 +1,82 @@
+:root {
+  --bg: #faf7f2;
+  --ink: #1f2430;
+  --muted: #6b7080;
+  --accent: #b3261e;
+  --card: #ffffff;
+  --line: #e6e0d6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+header a { color: var(--ink); text-decoration: none; margin-left: 1rem; }
+.brand { font-weight: 700; font-size: 1.2rem; margin-left: 0 !important; }
+
+main { max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+
+h1 { margin-bottom: .25rem; }
+.lead, .muted { color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+
+label { display: block; font-weight: 600; margin: .75rem 0 .35rem; }
+select { width: 100%; padding: .6rem; border-radius: 6px; border: 1px solid var(--line); font-size: 1rem; }
+
+.levels { display: flex; gap: .75rem; flex-wrap: wrap; }
+.level { font-weight: 400; margin: 0; }
+
+button {
+  margin-top: 1rem;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: .7rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line); margin-top: 0; }
+
+.excuse { font-size: 1.2rem; font-style: italic; margin: 0; }
+.tags span {
+  display: inline-block;
+  background: var(--line);
+  border-radius: 999px;
+  padding: .15rem .7rem;
+  margin-right: .4rem;
+  font-size: .85rem;
+}
+
+.row { display: flex; align-items: center; gap: 1rem; }
+.score { color: var(--muted); font-weight: 600; }
+.certificate { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+
+.ranking { padding-left: 1.25rem; }
+.ranking li { display: flex; justify-content: space-between; gap: 1rem; }
+.ranking a { color: var(--ink); }
+
+footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem; }
